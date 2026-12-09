@@ -1,4 +1,12 @@
 steps:
+# Step 1: Extract the zip file into a directory named 'extracted-src'
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  entrypoint: 'bash'
+  args:
+  - '-c'
+  - 'unzip function-source.zip -d ./extracted-src'
+
+# Step 2: Deploy pointing --source to the extracted directory
 - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
   args:
   - gcloud
@@ -6,7 +14,7 @@ steps:
   - deploy
   - function_cicd
   - --region=us-central1
-  - --source=.
+  - --source=./extracted-src
   - --trigger-http
   - --runtime=python312
   - --allow-unauthenticated
