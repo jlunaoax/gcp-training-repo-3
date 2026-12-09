@@ -1,12 +1,12 @@
 steps:
-# Step 1: Extract the zip file using python's built-in zipfile library
-- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
-  entrypoint: 'bash'
+# Step 1: Use lightweight alpine image to unzip the files
+- name: 'alpine'
+  entrypoint: 'sh'
   args:
   - '-c'
-  - 'python3 -c "import zipfile; zipfile.ZipFile(\"function-source.zip\").extractall(\"./extracted-src\")"'
+  - 'unzip function-source.zip -d ./extracted-src'
 
-# Step 2: Deploy pointing --source to the extracted directory
+# Step 2: Use cloud-sdk image to deploy from the extracted folder
 - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
   args:
   - gcloud
